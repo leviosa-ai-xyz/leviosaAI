@@ -1,0 +1,26 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+
+auto_detect_solc = true
+optimizer = true
+# These match the deployed, explorer-verified bytecode on GIWA Sepolia.
+optimizer_runs = 800
+bytecode_hash = "none"
+evm_version = "prague"
+
+fs_permissions = [
+  { access = "read-write", path = "./deployments" },
+]
+
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/=lib/openzeppelin-contracts/",
+]
+
+[rpc_endpoints]
+# Set GIWA_RPC_URL to a GIWA Sepolia RPC endpoint (see .env.example).
+giwa = "${GIWA_RPC_URL}"

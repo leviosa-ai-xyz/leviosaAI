@@ -1,0 +1,109 @@
+{
+  "name": "@leviosasdk/sdk",
+  "version": "0.2.0",
+  "description": "Natural-language execution for wallets — chat, review, sign once. Plus the GIWA on-chain policy stack at @leviosasdk/sdk/giwa.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./giwa": {
+      "types": "./dist/giwa/index.d.ts",
+      "import": "./dist/giwa/index.js",
+      "default": "./dist/giwa/index.js"
+    },
+    "./launchpad": {
+      "types": "./dist/launchpad/index.d.ts",
+      "import": "./dist/launchpad/index.js",
+      "default": "./dist/launchpad/index.js"
+    },
+    "./options": {
+      "types": "./dist/options/index.d.ts",
+      "import": "./dist/options/index.js",
+      "default": "./dist/options/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "default": "./dist/react/index.js"
+    },
+    "./wallet": {
+      "types": "./dist/wallet/index.d.ts",
+      "import": "./dist/wallet/index.js",
+      "default": "./dist/wallet/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "src",
+    "!src/**/*.test.ts",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "shamir-secret-sharing": "0.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@msgpack/msgpack": "^3.1.3",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "jsdom": "^30.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "typescript": "^5.7.2",
+    "viem": "2.55.4",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "wallet",
+    "ai",
+    "llm",
+    "eip-7702",
+    "account-abstraction",
+    "giwa",
+    "hyperliquid",
+    "biconomy"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "viem": "^2.48.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "author": "Leviosa <leviosaai1993@gmail.com>",
+  "homepage": "https://leviosaai.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leviosa-ai-xyz/leviosaAI.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/leviosa-ai-xyz/leviosaAI/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

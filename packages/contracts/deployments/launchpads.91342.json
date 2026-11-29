@@ -1,0 +1,160 @@
+{
+  "chainId": 91342,
+  "weth": "0x4200000000000000000000000000000000000006",
+  "launchpads": {
+    "gamapad": {
+      "name": "Gamapad",
+      "deployBlock": 37509306,
+      "factory": "0xa06afA279a704960e7bFc17d5113a2283dD4E7d4",
+      "feePolicy": "0x5E84dD21CB0db9bf60264c3aa546223F8C69Cccf",
+      "hook": "0x1E90eC46D6EA54B8077F09a93A11685C4d7A6acc",
+      "poolManager": "0xC889F63b793a0CE059e086aE614ac8E4a15a5e87",
+      "dexRouter": "0x01E01B9d070262aD1D4B0a0D894556B4fE7A2e44"
+    },
+    "deuslaunch": {
+      "name": "DeusLaunch",
+      "deployBlock": 37343601,
+      "factory": "0xb3B575A35844CB4Ad77beB243f6daadC9Ad42e0e",
+      "dexFactory": "0x151b311C24AEC109C2cA652C3327E7e58551De6f",
+      "dexRouter": "0x70B359CA97E2bC84543178f1ED487a04DeAC2ba2",
+      "quoter": "0x4E05e8d5C89cB33896f91b083d0A6186B63aDb45"
+    },
+    "jakdupump": {
+      "name": "JakduPump",
+      "deployBlock": 36903794,
+      "factories": [
+        "0x0046CF69E5fE7d94726E09346D50812741C265F8",
+        "0x19e70F26B9Ed0c2dBB54079703f99cdfD6622338",
+        "0xEf441290a61D5587FD745462FFB673098A7d6f7C"
+      ],
+      "dexFactory": "0xad4758327BAdF8Cd4Ad260E6f4C7F17cFb93EA85",
+      "dexRouter": "0x3D01EC133E8e71aC104FFe011f05c9b4af81C85f"
+    },
+    "joseon": {
+      "name": "Joseon.fun",
+      "deployBlock": 31872202,
+      "factory": "0x33fFaC709Ec1D3Ec8bC8d0655914Aa7DCd7b463F",
+      "registry": "0xC225aE54E77C254DEb4a928aE439Afe30E4637aA",
+      "dexFactory": "0x9AB150A7e487FbdC1094077C8A18898297118784",
+      "dexRouter": "0xcD4B6582C6964Fae3dF4254cAED959789cFD5d3D",
+      "weth": "0x323bbaAfff0518Ca107A73BA9870A426fA550B11"
+    },
+    "floor1": {
+      "name": "Floor1",
+      "deployBlock": 37333174,
+      "factory": "0x0182cdd2eE61409f809D55668C350Ca0Ab0a4355",
+      "market": "0xf154266Eea85710479fa85D562D2CB86f70CE6e6"
+    },
+    "notus": {
+      "name": "Notus",
+      "deployBlock": 31997798,
+      "launchpad": "0x8E1a1308E3b176528Ee9278d7a531F185F9fBeFD"
+    },
+    "gasok": {
+      "name": "Gasok.fun",
+      "deployBlock": 32393821,
+      "launchpads": [
+        "0x54DD5E4756014E0a6BfE5ae08050Cf1a822fA91B",
+        "0xA7a883B60B8B6492698663E20E20fdf6820C0d85"
+      ],
+      "dexFactory": "0x832aE59977e630b23B9335d935D557b09B0D9368",
+      "dexRouter": "0x6B1E6A114Ff1Cf1428c376d9b1A9010f051d69A1",
+      "quoter": "0x13DCc3960d7131Edab7DD97c30863C7A979a0cFa"
+    },
+    "giwamarkets": {
+      "name": "GIWA.MARKETS",
+      "deployBlock": 31743528,
+      "pump": "0x540E2F0aE770133e30bB6C1212029B7862b8EE43"
+    },
+    "giwadotfun": {
+      "name": "Giwadotfun",
+      "deployBlock": 29831653,
+      "launchpad": "0xF31CD1c279493275d19c7D75AeA0B918752D3D97",
+      "dexFactory": "0xAD7A41d445Ca10E4eF9b23f8181A45d9FDe23CDA",
+      "dexRouter": "0xfaBB1215aF50780509468e53C9ae56c395aD6338"
+    },
+    "giwatools": {
+      "name": "GiwaTools",
+      "deployBlock": 37422579,
+      "launchpad": "0xE96A86951DCcCb30c1aD773B59F2ADbfe2e0ddff"
+    },
+    "gamalaunchpad": {
+      "name": "GamaLaunchpad",
+      "deployBlock": 40076548,
+      "launchpads": [
+        "0xF46502D7e16B8f10E86D2D0C82380bb28A10e06A",
+        "0x55923d4B411A858CE302f19E73632c53E5613411",
+        "0x386f640d0F943cD454FC283E9CeF719525d499Ac",
+        "0xa16c57Dc50C585d0779c27c0C823336117e942B9",
+        "0xD4FB2bA5E0fBe03f9C9A67EbF64d72baBca37a31",
+        "0xb66be2Ab74D1E9aF56061f4D3857Ee9586Bd045C",
+        "0x7abbC4bB4Fb7aa2cEA082697E87B828A691141CB"
+      ],
+      "poolLaunchpads": [
+        "0x386f640d0F943cD454FC283E9CeF719525d499Ac",
+        "0xa16c57Dc50C585d0779c27c0C823336117e942B9",
+        "0xD4FB2bA5E0fBe03f9C9A67EbF64d72baBca37a31",
+        "0xb66be2Ab74D1E9aF56061f4D3857Ee9586Bd045C",
+        "0x7abbC4bB4Fb7aa2cEA082697E87B828A691141CB"
+      ],
+      "dexFactory": "0x220863C1FFf2405B315A9381269F82EC69aDceC1",
+      "dexRouter": "0x12Cc0c179a214acef40f3F5ad94EC7628DC775AC"
+    },
+    "naruswap": {
+      "name": "Naruswap",
+      "deployBlock": 31310811,
+      "factory": "0x102a23435ba35E14552ef8464580e9F97A7BE256",
+      "dexFactory": "0xD51d7C2A3b9B0F6876336C165adda94468500C47",
+      "dexRouter": "0x50D356c7793D41C8b1d2a668f880D3A87aacE649"
+    },
+    "giwater": {
+      "name": "Giwater",
+      "deployBlock": 33156261,
+      "vault": "0xC296E1D77624BF021B6e2677b062d55e70b69Ac7",
+      "poolManager": "0x1B24bDE0c2b7fd77450A48C4f4b5db0eA4AD6bDc",
+      "adapter": "0x44c71EEEfEF234499145D29A529328FC5c58195d"
+    },
+    "ammora": {
+      "name": "Ammora",
+      "deployBlock": 36220000,
+      "factory": "0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA",
+      "dexRouter": "0xade9E6dEF440E05640ed07c4a701C238B9FB66a8",
+      "adapter": "0xB7a16F10C99Ed3f8C443D2127661B7558C23F477",
+      "mainRouter": "0x4FC91b90087288520A7bB4aA7Ab5441bb4E9C496",
+      "mainPools": [
+        {
+          "token": "0x10B3Cc2fc981277Ada576891CF649D0ABA768B06",
+          "pool": "0x1EF92A6a9BB4bBed2b385Dd5E688F88e7965BCf8"
+        }
+      ]
+    },
+    "custos": {
+      "name": "Custos",
+      "deployBlock": 37434614,
+      "launchpad": "0x61Ce8427cFC9947dAe0eBc84E367d6e666f90285"
+    },
+    "gamawin": {
+      "name": "Gama.win",
+      "deployBlock": 41167800,
+      "factory": "0x01f7c44672fDB4c72B7489bc3f3b94Baf8c2053A",
+      "tradeRouter": "0x1Ac030450B19C1B486934a4e694ba380C71373ca",
+      "poolManager": "0xf0b44374641bcF1d46169A4003cEa5Eb60E87103"
+    },
+    "vorda": {
+      "name": "Vorda",
+      "deployBlock": 40971782,
+      "launchpad": "0xb36ee0ACEAe9685c3fCe5e6cB9e05D385f7bd5fB",
+      "dexFactory": "0xfd1903c8E8eB75f0acB6E1E7530d1C98006765cb",
+      "dexRouter": "0xA13a8ab1523b175f8Ac5e618d831bDfA0eabb089"
+    },
+    "soom": {
+      "name": "Soom",
+      "deployBlock": 41575395,
+      "factory": "0x9c0127D5caEdcd6C6cb16666E66a84568162d8BD",
+      "router": "0x17Daa97065359D4530f227233a05227dB84c8386",
+      "hook": "0x600351f383D2Afc8f2f97Ff289a6f02F8e3a68CC",
+      "poolManager": "0xd2E9B125AA80F61C39f458547B1BF5aFA2b412c9",
+      "walletCap": "0xe9bDd7362326625153fb1df541E04D4081bBcF45"
+    }
+  }
+}

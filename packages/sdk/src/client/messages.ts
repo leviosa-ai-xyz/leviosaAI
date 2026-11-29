@@ -1,0 +1,122 @@
+/**
+ * User-facing text the SDK produces itself. Backend replies arrive already
+ * localised; these cover what happens on the client — policy refusals,
+ * wallet rejections, and execution failures without a backend message.
+ */
+export type Locale = 'en' | 'ko';
+
+const usd = (n: number) => `$${Number(n.toFixed(2)).toLocaleString('en-US')}`;
+
+const en = {
+  policy: {
+    notAllowed: (name: string) => `"${name}" is not enabled in this wallet.`,
+    blocked: (name: string) => `"${name}" is disabled in this wallet.`,
+    leverage: (lev: number, max: number) => `Leverage ${lev}x exceeds this wallet's ${max}x cap.`,
+    unknown: (max: number) => `The amount can't be checked against the ${usd(max)} limit — ask again with an exact amount.`,
+    cap: (v: number, max: number) => `${usd(v)} exceeds this wallet's ${usd(max)} per-action limit.`,
+  },
+  noSigner: 'Connect a wallet first.',
+  noAddress: 'No wallet address to look up.',
+  signInRejected: 'Sign-in was rejected in the wallet.',
+  signInFailed: 'Sign-in was not accepted.',
+  unreachable: (url: string) => `Could not reach ${url}.`,
+  lookupFailed: 'The lookup failed. Try again in a moment.',
+  invalidKey: 'This wallet is not configured correctly (invalid Leviosa API key).',
+  originNotAllowed: 'This wallet is not allowed to use Leviosa from here (origin not registered for the API key).',
+  rateLimited: (sec: number | null) => (sec ? `Too many requests — try again in ${sec}s.` : 'Too many requests — try again shortly.'),
+  nothingToExecute: 'There is nothing to execute in this reply.',
+  notConfirmed: 'Cancelled before signing. Nothing was executed.',
+  userRejected: 'The signature was rejected in the wallet. Nothing was executed.',
+  needs7702: 'This account needs an EIP-7702 authorization, and this wallet cannot sign one.',
+  noQuote: 'No quote could be produced.',
+  nothingToSign: 'The quote has nothing to sign.',
+  submitFailed: 'Submission failed.',
+  failedOnChain: 'The transaction failed on-chain.',
+  orderRejected: 'The order was rejected.',
+  withdrawRejected: 'The withdrawal was rejected.',
+  collateralFailed: 'The collateral transfer failed.',
+  depositFailed: 'The deposit failed.',
+  claimFailed: 'The claim failed.',
+  nothingToClaim: 'There are no rewards to claim.',
+  timeout: 'Still pending — check the explorer.',
+  requestTimeout: (path: string) => `The request to ${path} took too long.`,
+  serverError: (status: number) => `The Leviosa API had a problem (HTTP ${status}). Try again shortly.`,
+  submitUnknown: 'The submission may have gone through, but no answer came back. Check the status before trying again.',
+  signerError: (reason: string) => `The wallet couldn't complete the request: ${reason}`,
+  alreadyRunning: 'This action is already executing.',
+  alreadyDone: 'This action has already been executed.',
+  unsafeDelegate: (a: string) => `Blocked for your safety: the request asked to delegate this account to an untrusted contract (${a}). Nothing was signed.`,
+  unsafeTarget: (label: string, a: string) => `Blocked for your safety: the ${label} target (${a}) is not one this wallet trusts. Nothing was sent.`,
+  needsSendTransaction: 'This step sends a regular transaction, and this wallet connection cannot send one.',
+  unknownMarket: (s: string) => `Unknown market "${s}".`,
+  delisted: (s: string) => `${s} is delisted.`,
+  hl: {
+    margin: 'Insufficient margin.',
+    tick: 'The price is not a multiple of the tick size.',
+    lot: 'The size is not a multiple of the lot size.',
+    minNotional: 'The order is below the minimum size.',
+    reduceOnly: 'There is no position to reduce.',
+    halted: 'Trading in this market is halted.',
+    noCollateral: 'There is no collateral for this market yet — ask again and the assistant will offer to move some.',
+  },
+};
+
+export type Messages = typeof en;
+
+const ko: Messages = {
+  policy: {
+    notAllowed: (name) => `이 지갑에서는 "${name}" 기능을 사용할 수 없어요.`,
+    blocked: (name) => `이 지갑에서는 "${name}" 기능이 꺼져 있어요.`,
+    leverage: (lev, max) => `레버리지 ${lev}배는 이 지갑의 최대 ${max}배를 넘어요.`,
+    unknown: (max) => `금액을 확인할 수 없어 건당 한도(${usd(max)})를 적용할 수 없어요. 정확한 금액으로 다시 요청해주세요.`,
+    cap: (v, max) => `${usd(v)}는 이 지갑의 건당 한도 ${usd(max)}를 넘어요.`,
+  },
+  noSigner: '먼저 지갑을 연결해주세요.',
+  noAddress: '조회할 지갑 주소가 없어요.',
+  signInRejected: '지갑에서 로그인 서명을 거절했어요.',
+  signInFailed: '로그인이 승인되지 않았어요.',
+  unreachable: (url) => `${url}에 연결할 수 없어요.`,
+  lookupFailed: '조회에 실패했어요. 잠시 후 다시 시도해주세요.',
+  invalidKey: '지갑 설정에 문제가 있어요 (Leviosa API 키가 올바르지 않아요).',
+  originNotAllowed: '이 위치에서는 Leviosa를 사용할 수 없도록 설정돼 있어요 (API 키에 등록되지 않은 도메인).',
+  rateLimited: (sec) => (sec ? `요청이 너무 많아요. ${sec}초 후 다시 시도해주세요.` : '요청이 너무 많아요. 잠시 후 다시 시도해주세요.'),
+  nothingToExecute: '이 답변에는 실행할 내용이 없어요.',
+  notConfirmed: '서명 전에 취소했어요. 아무것도 실행되지 않았어요.',
+  userRejected: '지갑에서 서명을 거절했어요. 아무것도 실행되지 않았어요.',
+  needs7702: '이 계정은 EIP-7702 권한 위임이 필요한데, 이 지갑은 서명할 수 없어요.',
+  noQuote: '견적을 받지 못했어요.',
+  nothingToSign: '견적에 서명할 내용이 없어요.',
+  submitFailed: '제출에 실패했어요.',
+  failedOnChain: '온체인에서 트랜잭션이 실패했어요.',
+  orderRejected: '주문이 거절됐어요.',
+  withdrawRejected: '출금이 거절됐어요.',
+  collateralFailed: '담보 이동에 실패했어요.',
+  depositFailed: '입금에 실패했어요.',
+  claimFailed: '클레임에 실패했어요.',
+  nothingToClaim: '받을 리워드가 없어요.',
+  timeout: '아직 처리 중이에요. 탐색기에서 확인해주세요.',
+  requestTimeout: (path) => `${path} 요청이 너무 오래 걸렸어요.`,
+  serverError: (status) => `Leviosa API에 문제가 있어요 (HTTP ${status}). 잠시 후 다시 시도해주세요.`,
+  submitUnknown: '제출됐을 수 있지만 응답을 받지 못했어요. 다시 시도하기 전에 상태를 확인해주세요.',
+  signerError: (reason) => `지갑이 요청을 완료하지 못했어요: ${reason}`,
+  alreadyRunning: '이미 실행 중이에요.',
+  alreadyDone: '이미 실행이 끝난 요청이에요.',
+  unsafeDelegate: (a) => `보안상 차단했어요: 신뢰할 수 없는 컨트랙트(${a})로 계정 권한 위임을 요청받았어요. 아무것도 서명하지 않았어요.`,
+  unsafeTarget: (label, a) => `보안상 차단했어요: ${label} 대상 주소(${a})가 이 지갑이 신뢰하는 주소가 아니에요. 아무것도 전송하지 않았어요.`,
+  needsSendTransaction: '이 단계는 일반 트랜잭션 전송이 필요한데, 현재 지갑 연결로는 보낼 수 없어요.',
+  unknownMarket: (s) => `"${s}" 마켓을 찾을 수 없어요.`,
+  delisted: (s) => `${s}는 상장 폐지된 마켓이에요.`,
+  hl: {
+    margin: '증거금이 부족해요.',
+    tick: '가격이 호가 단위에 맞지 않아요.',
+    lot: '수량이 주문 단위에 맞지 않아요.',
+    minNotional: '최소 주문 금액보다 작아요.',
+    reduceOnly: '줄일 포지션이 없어요.',
+    halted: '이 마켓은 거래가 일시 정지됐어요.',
+    noCollateral: '이 마켓에 쓸 담보가 아직 없어요. 다시 요청하면 담보 충전을 안내해드려요.',
+  },
+};
+
+export function messages(locale: Locale = 'en'): Messages {
+  return locale === 'ko' ? ko : en;
+}
