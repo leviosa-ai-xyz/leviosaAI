@@ -1,20 +1,23 @@
 # `@leviosasdk/sdk`
 
-Natural-language execution for wallets. A user types *"USDC 10개 아비트럼으로
-보내줘"*; the SDK returns a reply with an executable action. Your review card
-confirms it, the user's own wallet signs, and the SDK submits and tracks the
-transaction.
-
-The model only classifies intent. Calldata comes from whitelisted ABIs on the
-server, and nothing executes without the user's signature. Actions reach
-`confirm` only after they pass your wallet's own policy.
+The SDK behind [Leviosa](https://leviosaai.com), the AI trading wallet for GIWA.
+A user says *"새로 졸업한 토큰 0.001 ETH어치 사줘"* ("buy 0.001 ETH of the token that
+just graduated"); your app shows the venue, price, fee and safety check; the user
+signs once; and an EIP-7702 policy wallet enforces KRW limits and a venue
+allowlist on-chain. The model only fills a typed intent. Addresses, calldata and
+minimum output come from code and on-chain reads.
 
 | Entry point | For |
 |---|---|
-| `@leviosasdk/sdk` | The wallet client: chat, actions, signing and execution against the Leviosa API. Multi-chain, gas paid in USDC (EIP-7702 + Biconomy MEE), Hyperliquid crypto and stock/index perps. |
-| `@leviosasdk/sdk/react` | Hooks: `useLeviosaClient`, `useConversation`, `useBalances`, `usePositions`, `useMerklClaimable`. |
-| `@leviosasdk/sdk/giwa` | The self-hosted GIWA Sepolia stack: your LLM key (server-side), a local planner, ERC-4337/EIP-7702 helpers, and the on-chain policy delegate (limits, allowlist, 2FA step-up). **Testnet, unaudited.** |
-| `@leviosasdk/sdk/wallet` | Self-custodial key handling: 2-of-3 Shamir key shares (device / auth / password-encrypted recovery), the same model as Privy's. **Unaudited.** |
+| `@leviosasdk/sdk/launchpad` | One interface over 18 GIWA launchpads and DEXes: read a market, quote a trade by simulating it, and build the batch through `LeviosaLaunchRouter` with the platform fee (0.03%) in the same transaction. **GIWA Sepolia, unaudited.** |
+| `@leviosasdk/sdk/giwa` | The GIWA pipeline: an intent parser that runs on your server with your own LLM key, a planner, and helpers for the on-chain policy delegate (KRW limits, allowlist, 2FA step-up, session keys). **GIWA Sepolia, unaudited.** |
+| `@leviosasdk/sdk/options` | CallPut options on GIWA: market feed, spreads, and order building. |
+| `@leviosasdk/sdk/wallet` | Self-custodial key handling: 2-of-3 Shamir key shares (device / auth / password-encrypted recovery). **Unaudited.** |
+| `@leviosasdk/sdk` | The Leviosa API client: chat, actions, signing and execution through Leviosa's backend. Needs a partner key (see [Partner keys](#partner-keys)). |
+| `@leviosasdk/sdk/react` | Hooks over the API client: `useLeviosaClient`, `useConversation`, `useBalances`, `usePositions`. |
+
+The on-chain entry points (`/launchpad`, `/giwa`, `/options`, `/wallet`) need no
+Leviosa key: they talk to GIWA directly through your own client and wallet.
 
 ## Install
 
@@ -25,19 +28,42 @@ npm i @leviosasdk/sdk viem
 `viem` is a peer dependency; `react` (18+) is an optional one, needed only for `@leviosasdk/sdk/react`. Runtime dependencies: `zod` and `shamir-secret-sharing` (Privy's audited implementation, used by `./wallet`). The package is ESM and needs Node 20+ or a modern browser.
 React Native works when the runtime provides a `fetch` with streaming bodies (or pass one via `fetch`), `TextDecoder` and `AbortController`.
 
-## Quick start
+## Quick start: buy a GIWA launch token
+
+```ts
+import { loadLaunchpadNetwork, planLaunchBuy, quoteBuy, readMarket, readTokenInfo, batchMatchesTrade } from '@leviosasdk/sdk/launchpad';
+
+const network = loadLaunchpadNetwork(registryJson, routerAddress);   // packages/contracts/deployments
+const market = await readMarket(client, network, 'gamapad', token);
+const quote = await quoteBuy(client, network, market, { account, ethIn, feeBps: 3 });
+const plan = planLaunchBuy({
+  network, market, account, krwPerEth, nonce, deadline,
+  token: await readTokenInfo(client, token),
+  ethIn, feeBps: 3, expectedTokensOut: quote.amountOut,
+});
+
+// A launch token has no on-chain price, so the floor in the order is what protects
+// the trade. Check the numbers you show against the bytes you sign.
+if (!batchMatchesTrade(plan.steps, plan.launch)) throw new Error('Do not sign this.');
+```
+
+The registry and router address are in
+[`packages/contracts/deployments`](https://github.com/leviosa-ai-xyz/leviosaAI/tree/main/packages/contracts/deployments).
+
+## Leviosa API client
+
+The root entry point talks to Leviosa's backend and needs a publishable partner key.
 
 ```ts
 import { Leviosa, browserTokenStore, fromEip1193 } from '@leviosasdk/sdk';
 
-const provider = await wallet.getEthereumProvider();   // Privy, or any EIP-1193 provider
+const provider = await wallet.getEthereumProvider();   // any EIP-1193 provider
 const lv = new Leviosa({
   // apiUrl defaults to LEVIOSA_API_URL (https://sdk-api.leviosaai.com) — an origin, no /api.
   apiKey: 'pk_live_…',                                  // your publishable partner key
   signer: fromEip1193(provider, wallet.address, {
     // EIP-7702 delegation, needed the first time an account executes on a chain.
     signAuthorization: (req) => signAuthorization({ contractAddress: req.address, chainId: req.chainId, nonce: req.nonce }),
-    // Hyperliquid recovers the signer from a raw digest signature. Privy exposes it as secp256k1_sign.
     rawSignMethod: 'secp256k1_sign',
   }),
   policy: { maxAmountUsd: 1_000, maxLeverage: 5 },
@@ -48,7 +74,7 @@ const lv = new Leviosa({
 const chat = lv.conversation();
 chat.subscribe(() => render(chat.messages));
 
-const turn = await chat.send('USDC 10개 아비트럼으로 보내줘');
+const turn = await chat.send('USDC 10개 보내줘');
 if (turn.action) {
   const result = await chat.execute(turn.action, {
     confirm: (action) => showReviewCard(action),   // return false → nothing is signed
@@ -87,7 +113,6 @@ function Chat() {
 
 `useConversation` re-renders on every transcript change, streamed text included, and on every change in execution state. Its functions stay stable, so they can go in dependency arrays.
 
-The `/demo` live mode in this repo is built this way: see `apps/web/src/hooks/useLiveChat.ts`.
 
 ## Concepts
 
@@ -314,31 +339,12 @@ if (isLeviosaError(e, 'USER_REJECTED')) return;   // the user cancelled — not 
 
 ## Partner keys
 
-Keys are issued per wallet partner:
+Keys are issued per wallet partner, on request through [leviosaai.com/developers](https://leviosaai.com/developers):
 
 - **`pk_…` (publishable)** ships in your app. The backend checks that it is used from one of your registered browser origins; native apps send no `Origin` header and aren't affected by that check. Traffic is rate-limited per partner. Partner traffic always requires the user's own session, and a request can't act for an address other than the signed-in one.
 - **`sk_…` (secret)** stays on your servers. It only works on `/api/partner/*` (for example `GET /api/partner/me`) and is refused from browsers.
 
-Wallet traffic gets the wallet surface. Consumer-app-only content, such as exchange (Bithumb) buttons and prediction markets, is removed. Intent names arrive canonical.
-
-## Verifying against a live backend
-
-`e2e/05-sdk-contract-live.mjs` runs the SDK against a running leviosa-llm with a
-fresh wallet that holds no funds. It checks every response shape the SDK reads,
-so a backend change that renames a field fails there rather than in a wallet.
-It also walks the stock-perp → deposit → Bridge2 path up to the point where
-funds are required.
-
-```bash
-API_URL=https://sdk-api.leviosaai.com pnpm --filter @leviosa/e2e verify:sdk
-API_URL=… LEVIOSA_KEY=pk_… pnpm --filter @leviosa/e2e verify:sdk   # through the partner path
-```
-
-`e2e/06-hallucination-live.mjs` is a bilingual battery of 46 cases against the
-wallet surface. It checks for wrong or invented markets, amounts, chains,
-recipients and vault names, for prices quoted for assets the service doesn't
-know, and for investment advice. For transfers it decodes the calldata and
-checks the recipient, amount and chain.
+Wallet traffic gets the wallet surface. Consumer-app-only content is removed. Intent names arrive canonical.
 
 ## `@leviosasdk/sdk/giwa`
 
@@ -368,20 +374,20 @@ The contracts are tested but not audited.
 
 ## `@leviosasdk/sdk/launchpad`
 
-One interface over all sixteen GIWA launchpads and its two DEXes, Giwater and Ammora: read a market, quote a trade by
+One interface over 18 GIWA launchpads and DEXes (Giwater and Ammora through adapters): read a market, quote a trade by
 simulating it, and build the batch, with the platform fee in the same transaction.
-Testnet only and unaudited. See `docs/LAUNCHPAD.md`.
+Testnet only and unaudited. See the [whitepaper](https://leviosaai.com/paper) for every venue and its listed functions.
 
 ```ts
 import { loadLaunchpadNetwork, planLaunchBuy, quoteBuy, readMarket, readTokenInfo } from '@leviosasdk/sdk/launchpad';
 
 const network = loadLaunchpadNetwork(registryJson, routerAddress);
 const market = await readMarket(client, network, 'gamapad', token);
-const quote = await quoteBuy(client, network, market, { account, ethIn, feeBps: 100 });
+const quote = await quoteBuy(client, network, market, { account, ethIn, feeBps: 3 });
 const plan = planLaunchBuy({
   network, market, account, krwPerEth, nonce, deadline,
   token: await readTokenInfo(client, token),
-  ethIn, feeBps: 100, expectedTokensOut: quote.amountOut,
+  ethIn, feeBps: 3, expectedTokensOut: quote.amountOut,
 });
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "@leviosasdk/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Natural-language execution for wallets — chat, review, sign once. Plus the GIWA on-chain policy stack at @leviosasdk/sdk/giwa.",
   "type": "module",
   "main": "./dist/index.js",

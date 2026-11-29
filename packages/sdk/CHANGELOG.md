@@ -5,7 +5,12 @@ release (0.**y**.0) may contain breaking changes and says so here; patch
 releases never do. `@leviosasdk/sdk/giwa` and `@leviosasdk/sdk/wallet` are marked
 experimental (testnet, unaudited) and may change in any minor release.
 
-## Unreleased
+## 0.2.1 — 2026-11-29
+
+- README leads with GIWA: the launchpad quick start comes first, the API client second.
+- First public release on npm as `@leviosasdk/sdk`, under MIT. Tests are no longer shipped in the package.
+
+## 0.2.0
 
 ### Added
 
