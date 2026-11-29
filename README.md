@@ -6,6 +6,7 @@ Leviosa is an AI trading wallet for [GIWA](https://docs.giwa.io). Users buy, sel
 - Whitepaper: [leviosaai.com/paper](https://leviosaai.com/paper)
 - Security review: [leviosaai.com/audit](https://leviosaai.com/audit)
 - Developer docs: [leviosaai.com/developers](https://leviosaai.com/developers)
+- npm: [`@leviosasdk/sdk`](https://www.npmjs.com/package/@leviosasdk/sdk), installed with `npm i @leviosasdk/sdk viem`
 
 This repository holds the smart contracts and the TypeScript SDK. The Leviosa server and apps are not part of it.
 
